@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkoutFlow - Gestor de Rutinas</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">&#9886;&#9887;</span>
+          <h1>WorkoutFlow</h1>
+        </div>
+        <nav class="nav" id="mainNav">
+          <button class="nav-btn active" data-view="week">Semana</button>
+          <button class="nav-btn" data-view="routines">Rutinas</button>
+          <button class="nav-btn" data-view="exercises">Ejercicios</button>
+          <button class="nav-btn" data-view="home">En Casa</button>
+        </nav>
+        <button class="mobile-menu-btn" id="menuToggle">&#9776;</button>
+      </div>
+    </header>
+
+    <main class="main" id="mainContent">
+      <section id="view-week" class="view active">
+        <div class="week-header">
+          <h2 class="view-title">Mi Semana</h2>
+          <span class="week-label" id="weekLabel">Semana actual</span>
+        </div>
+        <div class="week-grid" id="weekGrid"></div>
+      </section>
+
+      <section id="view-routines" class="view">
+        <div class="view-header">
+          <h2 class="view-title">Mis Rutinas</h2>
+          <button class="btn btn-primary" id="newRoutineBtn">+ Nueva Rutina</button>
+        </div>
+        <div class="routines-list" id="routinesList"></div>
+      </section>
+
+      <section id="view-exercises" class="view">
+        <div class="view-header">
+          <h2 class="view-title">Biblioteca de Ejercicios</h2>
+          <input type="text" class="search-input" id="exerciseSearch" placeholder="Buscar ejercicio...">
+        </div>
+        <div class="muscle-tabs" id="muscleTabs"></div>
+        <div class="exercises-grid" id="exercisesGrid"></div>
+      </section>
+
+      <section id="view-home" class="view">
+        <div class="home-hero">
+          <div class="home-hero-content">
+            <span class="home-hero-badge">&#127968; ENTRENA EN CASA</span>
+            <h2 class="home-hero-title">Ejercicios sin equipo</h2>
+            <p class="home-hero-desc">Más de 500 ejercicios con tu propio peso corporal, bandas elásticas y kettlebell. No necesitas gimnasio.</p>
+          </div>
+        </div>
+        <div class="home-categories" id="homeCategories"></div>
+        <div class="home-muscle-filter" id="homeMuscleFilter" style="display:none;"></div>
+        <div class="home-section" id="homeSection">
+          <div class="home-section-header">
+            <h3 class="home-section-title" id="homeSectionTitle">Selecciona una categoría</h3>
+            <button class="btn btn-sm btn-secondary" id="createHomeRoutineBtn">+ Crear rutina desde aquí</button>
+          </div>
+          <div class="home-grid" id="homeGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Routine Builder Modal -->
+    <div class="modal-overlay" id="routineModal">
+      <div class="modal modal-lg">
+        <div class="modal-header">
+          <h3 id="routineModalTitle">Nueva Rutina</h3>
+          <button class="modal-close" id="routineModalClose">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="routineName">Nombre de la rutina</label>
+            <input type="text" id="routineName" class="form-input" placeholder="Ej: Pecho y Triceps">
+          </div>
+          <div class="routine-exercises">
+            <div class="re-header">
+              <h4>Ejercicios</h4>
+              <button class="btn btn-sm btn-secondary" id="addExerciseBtn">+ Agregar</button>
+            </div>
+            <div class="routine-exercise-list" id="routineExerciseList"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="routineCancelBtn">Cancelar</button>
+          <button class="btn btn-primary" id="routineSaveBtn">Guardar Rutina</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exercise Picker Modal -->
+    <div class="modal-overlay" id="pickerModal">
+      <div class="modal modal-lg">
+        <div class="modal-header">
+          <h3>Seleccionar Ejercicio</h3>
+          <button class="modal-close" id="pickerClose">&times;</button>
+        </div>
+        <div class="modal-body">
+          <input type="text" class="form-input" id="pickerSearch" placeholder="Buscar ejercicios...">
+          <div class="picker-muscles" id="pickerMuscles"></div>
+          <div class="picker-grid" id="pickerGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exercise Detail Modal -->
+    <div class="modal-overlay" id="detailModal">
+      <div class="modal modal-detail">
+        <div class="modal-header">
+          <h3 id="detailTitle">Ejercicio</h3>
+          <button class="modal-close" id="detailClose">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="detail-gif">
+            <img id="detailGif" src="" alt="Demo">
+          </div>
+          <div class="detail-info">
+            <div class="detail-tags" id="detailTags"></div>
+            <div class="detail-instructions" id="detailInstructions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Week Day Modal -->
+    <div class="modal-overlay" id="dayModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="dayModalTitle">Asignar Rutina</h3>
+          <button class="modal-close" id="dayModalClose">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p class="day-modal-desc">Elige la rutina para este día:</p>
+          <div class="day-routines" id="dayRoutinesList"></div>
+          <button class="btn btn-sm btn-secondary" id="clearDayBtn" style="margin-top:12px;width:100%;">Quitar rutina</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Workout Mode -->
+    <div class="workout-overlay" id="workoutOverlay">
+      <div class="workout-panel">
+        <div class="workout-header">
+          <div>
+            <h2 id="workoutDayName">Lunes</h2>
+            <p class="workout-routine-name" id="workoutRoutineName">Rutina</p>
+          </div>
+          <button class="btn btn-sm btn-secondary" id="workoutClose">&#10005; Cerrar</button>
+        </div>
+        <div class="workout-exercises" id="workoutExercises"></div>
+        <div class="workout-timer" id="workoutTimer">
+          <div class="timer-display" id="timerDisplay">01:00</div>
+          <div class="timer-controls">
+            <button class="btn btn-sm btn-secondary" id="timerStartBtn">&#9654; Iniciar</button>
+            <button class="btn btn-sm btn-secondary" id="timerResetBtn">&#8635; Reset</button>
+          </div>
+        </div>
+        <div class="workout-footer">
+          <button class="btn btn-primary" id="workoutFinishBtn">&#10003; Finalizar Entrenamiento</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state template -->
+    <template id="emptyState">
+      <div class="empty-state">
+        <div class="empty-icon">&#128170;</div>
+        <h3 class="empty-title"></h3>
+        <p class="empty-desc"></p>
+      </div>
+    </template>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
